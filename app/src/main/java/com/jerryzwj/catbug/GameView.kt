@@ -614,9 +614,7 @@ class GameView @JvmOverloads constructor(
     /** 蜈蚣：橙红分节 + 黄色足 + 波浪步态 */
     private fun drawCentipede(c: Canvas, s: Float, phase: Float, a: Int, fat: Boolean) {
         val segs = 11
-        val legW = (s * 0.042f).coerceAtLeast(dp * 0.9f)
-        val legs = stroke(0xFFA96B18.toInt(), a, legW)
-        val legsDark = stroke(0xFF6E4410.toInt(), a, dp * 0.8f)
+        val legW = (s * 0.062f).coerceAtLeast(dp * 1.2f)
 
         for (i in 0..segs) {
             val fx = -s * 0.56f + (i.toFloat() / segs) * s * 1.04f
@@ -626,8 +624,10 @@ class GameView @JvmOverloads constructor(
             // 两段式短足，向后倾
             val wig = sin(phase * 10f + i * 0.9f) * s * 0.03f
             for (side in intArrayOf(-1, 1)) {
-                c.drawLine(fx, off + side * r * 0.6f, fx - s * 0.05f, off + side * (r + s * 0.15f) + wig * side, legs)
-                c.drawLine(fx - s * 0.05f, off + side * (r + s * 0.15f) + wig * side, fx - s * 0.13f, off + side * (r + s * 0.26f), legsDark)
+                val kx = fx - s * 0.03f
+                val ky = off + side * (r + s * 0.055f) + wig * side
+                c.drawLine(fx, off + side * r * 0.45f, kx, ky, stroke(0xFF7A3F0A.toInt(), a, legW))
+                c.drawLine(kx, ky, fx - s * 0.075f, off + side * (r + s * 0.105f), stroke(0xFF7A3F0A.toInt(), a, legW))
             }
 
             // 体节：外圈深、内圈亮、顶部高光
